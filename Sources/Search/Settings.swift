@@ -1254,6 +1254,7 @@ struct SettingsPanel: View {
         case "tabs.dropOnto": Switch(on: $prefs.splitsOnDrop)
         case "tabs.splitRow": Switch(on: $prefs.splitsSideBySide)
         case "keys.backspaceBack": Switch(on: $prefs.backspaceGoesBack)
+        case "keys.vim": Switch(on: $prefs.vimMode)
         case "autoscroll": Switch(on: $prefs.autoScroll)
         case "wheel.smooth": Switch(on: $prefs.wheelGlides)
         case "launcher.on": Switch(on: $prefs.launcher)

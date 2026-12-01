@@ -1199,6 +1199,12 @@ final class Preferences: ObservableObject {
         }
     }
     nonisolated static let backspaceKey = "keys.backspaceBack"
+    /// Vim's keys for reading a page (see Vim.swift): j and k scroll, f puts
+    /// letters on the links, : is a command line, and nothing types into a
+    /// page until i or a click in a field. Off unless asked for.
+    @Published var vimMode: Bool {
+        didSet { store.set(vimMode, forKey: "keys.vim") }
+    }
     /// Pins as in Arc: a link from a pinned tab to another site opens in a
     /// peek, so the pin stays on its page (see Peek.swift), and ⌘W takes it
     /// back to the page it was pinned at. Half of "Pins keep their site"
@@ -1954,6 +1960,7 @@ final class Preferences: ObservableObject {
         splitsSideBySide = store.bool(forKey: "tabs.splitRow")
         splitControls = store.bool(forKey: "split.controls")
         backspaceGoesBack = store.bool(forKey: Preferences.backspaceKey)
+        vimMode = store.bool(forKey: "keys.vim")
         pinsPeek = keepsSite
         readsTwins = Retired.off("reader.twins", store)
         // Built in, with no switch since 27 Nov 2026; a choice made before stands (see Retired).
