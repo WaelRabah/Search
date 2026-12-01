@@ -223,6 +223,8 @@ final class Browser: NSObject, ObservableObject {
     /// Everything there is to set. Held here so the whole window redraws when
     /// one of them changes.
     let prefs = Shared.prefs
+    /// Vim keys (Vim.swift); idle unless Settings › Mouse and key habits has them on.
+    lazy var vim = Vim(browser: self)
     let linkStatus = LinkStatus()
     /// Settings, in its own tab (see InternalPages.swift). True while the
     /// window has one; set, it is shown or closed.

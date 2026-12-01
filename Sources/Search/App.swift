@@ -1252,6 +1252,7 @@ struct ContentView: View {
                 }
             }
             .overlay(alignment: .bottom) { bars }
+            .overlay(alignment: .bottom) { VimLineView(browser: browser, prefs: browser.prefs, vim: browser.vim) }
             .overlay {
                 // Over the page only: the column, the strip and the bookmarks
                 // bar stay as they are, uncovered and in reach.
@@ -1807,10 +1808,13 @@ struct ContentView: View {
                 FullScreenEscape.shared.press(event, leaving: window)
                 return nil
             }
+            // Vim keys (Vim.swift): the page's to read, and none of its own.
+            if browser.vim.handle(event) { return nil }
             return take(event) ? nil : event
         }
         ContentView.keyHooks[id] = { event in
             ContentView.keyed(event)
+            if browser.vim.handle(event) { return nil }
             return take(event) ? nil : event
         }
     }
